@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight, Menu, MessageCircle } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Menu, MessageCircle } from 'lucide-react'
 import { portfolioConcepts, services, siteUrl } from '@/lib/site-data'
 
 export function WhatsAppLink({ className = '', children = 'Talk to us on WhatsApp' }: { className?: string; children?: React.ReactNode }) {
@@ -26,13 +26,88 @@ function Wordmark() {
   )
 }
 
+const serviceNavigationGroups = [
+  {
+    title: 'Digital Marketing',
+    slug: 'digital-marketing',
+    links: [
+      { title: 'Meta Ads', slug: 'meta-ads' },
+      { title: 'Google Ads', slug: 'google-ads' },
+      { title: 'SEO', slug: 'seo' },
+      { title: 'SMO', slug: 'smo' },
+      { title: 'Website Audit', slug: 'website-audit' },
+    ],
+  },
+  {
+    title: 'Meta Ads',
+    slug: 'meta-ads',
+    links: [
+      { title: 'Facebook Ads', slug: 'facebook-ads' },
+      { title: 'Instagram Ads', slug: 'instagram-ads' },
+      { title: 'LinkedIn Ads', slug: 'linkedin-ads' },
+    ],
+  },
+  {
+    title: 'SEO',
+    slug: 'seo',
+    links: [
+      { title: 'Programmatic SEO', slug: 'programmatic-seo' },
+      { title: 'E-commerce SEO', slug: 'ecommerce-seo' },
+      { title: 'Technical SEO', slug: 'technical-seo' },
+      { title: 'AI Search Optimization', slug: 'ai-search-optimization' },
+      { title: 'Local SEO AI', slug: 'local-seo-ai' },
+      { title: 'Generative Engine Optimization (GEO)', slug: 'geo' },
+      { title: 'Answer Engine Optimization (AEO)', slug: 'aeo' },
+      { title: 'Landing Page Optimization', slug: 'landing-page-optimization' },
+    ],
+  },
+  {
+    title: 'Brand Strategy & Identity',
+    slug: 'brand-strategy',
+    links: [],
+  },
+] as const
+
+function ServiceNavigationGroups() {
+  return (
+    <div className="service-navigation-groups">
+      {serviceNavigationGroups.map((group) => (
+        <section className="service-navigation-group" key={group.slug}>
+          <h2><Link href={`/services/${group.slug}`}>{group.title}<ArrowUpRight size={13} aria-hidden="true" /></Link></h2>
+          {group.links.length > 0 && (
+            <ul>
+              {group.links.map((service) => <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.title}</Link></li>)}
+            </ul>
+          )}
+        </section>
+      ))}
+    </div>
+  )
+}
+
+function ServiceMenuPanel() {
+  return (
+    <div className="service-menu-panel">
+      <div className="service-menu-top"><span>Explore by service</span><Link href="/services">View all services <ArrowRightIcon /></Link></div>
+      <ServiceNavigationGroups />
+    </div>
+  )
+}
+
+function ArrowRightIcon() {
+  return <ArrowUpRight size={14} aria-hidden="true" />
+}
+
 export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner wrap">
         <Wordmark />
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/services">Services</Link>
+          <details className="nav-dropdown">
+            <summary>Services <ChevronDown size={14} aria-hidden="true" /></summary>
+            <ServiceMenuPanel />
+          </details>
           <a href="/#approach">Our approach</a>
           <a href="/#work">Portfolio concepts</a>
           <Link href="/opportunities">Search opportunities</Link>
@@ -41,7 +116,13 @@ export function SiteHeader() {
         <details className="mobile-menu">
           <summary aria-label="Open navigation menu"><Menu size={22} aria-hidden="true" /></summary>
           <nav aria-label="Mobile navigation">
-            <Link href="/services">Services</Link>
+            <details className="mobile-services-dropdown">
+              <summary>Services <ChevronDown size={15} aria-hidden="true" /></summary>
+              <div className="mobile-service-panel">
+                <Link className="mobile-all-services" href="/services">All services <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                <ServiceNavigationGroups />
+              </div>
+            </details>
             <a href="/#approach">Our approach</a>
             <a href="/#work">Portfolio concepts</a>
             <Link href="/opportunities">Search opportunities</Link>
