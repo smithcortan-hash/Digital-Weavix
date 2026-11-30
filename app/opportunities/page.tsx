@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { NewTabLink as Link } from '@/components/new-tab-link'
 import { ArrowRight, Search, Sparkles } from 'lucide-react'
 import { Breadcrumbs, FaqList, JsonLd, PortfolioGrid, WhatsAppLink } from '@/components/site-chrome'
 import { broadKeywordClusters, siteUrl } from '@/lib/site-data'
