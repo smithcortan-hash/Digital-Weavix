@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { NewTabLink as Link } from '@/components/new-tab-link'
 import { ArrowRight, ArrowUpRight, Compass, Search, Sparkles } from 'lucide-react'
 import { FaqList, JsonLd, PortfolioGrid, WhatsAppLink } from '@/components/site-chrome'
 import { services, siteUrl } from '@/lib/site-data'

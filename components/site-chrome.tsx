@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import Link from 'next/link'
+import { NewTabLink as Link } from '@/components/new-tab-link'
 import { ArrowUpRight, ChevronDown, Menu, MessageCircle } from 'lucide-react'
 import { portfolioConcepts, services, siteUrl } from '@/lib/site-data'
 
