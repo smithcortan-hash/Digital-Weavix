@@ -5,7 +5,7 @@ import { Breadcrumbs, FaqList, JsonLd, PortfolioGrid, WhatsAppLink } from '@/com
 import { broadKeywordClusters, siteUrl } from '@/lib/site-data'
 
 export const metadata: Metadata = {
-  title: 'Search Opportunity Map | Digital Weavix',
+  title: 'Search Opportunity Map',
   description: 'A transparent, broad-market review of agency search themes and keyword opportunities for Digital Weavix—without invented rankings or keyword metrics.',
   alternates: { canonical: '/opportunities' },
 }
